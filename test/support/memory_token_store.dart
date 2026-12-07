@@ -5,7 +5,12 @@ class MemoryTokenStore implements TokenStore {
   @override
   Future<String?> readToken() async => value;
   @override
-  Future<void> saveToken(String token) async { value = token; }
+  Future<void> saveToken(String token) async {
+    value = token;
+  }
+
   @override
-  Future<void> deleteToken() async { value = null; }
+  Future<void> deleteToken() async {
+    value = null;
+  }
 }

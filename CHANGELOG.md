@@ -1,10 +1,24 @@
 # Changelog
 
-## Unreleased — Days 1–7 prototype
+## [1.0.0+1] — Release candidate source, 2026-11-23
 
-- Added catalogue search and detail with offline fake data.
-- Added reading library with persisted local CRUD, progress, validation and statistics.
-- Added secure fake login, theme and filter settings, nine screens and tests.
+- Prepared the first stable source milestone from the existing Week 2 codebase (not a rewrite).
+- Corrected the reading-library join to resolve saved book IDs directly, preserve the shelf on catalogue outages and cache resolved metadata per session.
+- Refactored long UI builds and normalized user-visible `ApiException` messages, including book detail Retry.
+- Reduced broad Android photo permissions in favor of the Android system picker.
+- Set a unique Android application ID, app label, custom book launcher icon, adaptive icon and Android 12 splash resources.
+- Added a local-keystore-only Gradle signing configuration; no debug signing fallback.
+- Added production fake-mode env, example real-backend env, Android release instructions, trace, 14-point evidence checklist and regression tests.
 
-No GitHub Release has been published from this prototype. Future releases:
-`v1.0.0` (signed milestone) and `v1.1.0` (exam), after real API and checklist verification.
+**Status:** Not signed / not yet published. Create the v1.0.0 GitHub Release only after real local Flutter checks and a signed APK exist.
+
+## [0.8.0+2] — Week 2 source milestone (not a GitHub Release)
+
+- Added Open Library HTTP book search/detail; hosted MockAPI CRUD; bearer/401 handling.
+- Added file cache, stale banner, profile photo flow and HTTP/widget tests.
+
+## [0.7.0+1] — Days 1–7 source prototype (not a GitHub Release)
+
+- Added fake offline catalogue and persisted collection, demo auth, responsive screens and basic tests.
+
+The later **v1.1.0+2** final release requires meaningful additional improvements, a separate signed APK, symbols and its own real changelog entry; do not publish two fake historical releases.

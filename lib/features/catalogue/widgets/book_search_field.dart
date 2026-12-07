@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 
 class BookSearchField extends StatelessWidget {
-  const BookSearchField({super.key, required this.controller, required this.onChanged,
-    required this.onSubmitted});
+  const BookSearchField({
+    super.key,
+    required this.controller,
+    required this.onChanged,
+    required this.onSubmitted,
+  });
   final TextEditingController controller;
   final ValueChanged<String> onChanged;
   final ValueChanged<String> onSubmitted;

@@ -13,8 +13,14 @@ void main() {
     prefs = await SharedPreferences.getInstance();
     repo = FakeReadingRepository(preferences: prefs, delay: Duration.zero);
   });
-  const draft = ReadingEntry(id: '', bookId: 'new-book', title: 'New',
-    status: ReadingStatus.wantToRead, pagesRead: 0, totalPages: 100);
+  const draft = ReadingEntry(
+    id: '',
+    bookId: 'new-book',
+    title: 'New',
+    status: ReadingStatus.wantToRead,
+    pagesRead: 0,
+    totalPages: 100,
+  );
   test('starts with predictable collection', () async {
     expect((await repo.getAll()).length, 2);
   });
@@ -39,7 +45,10 @@ void main() {
   });
   test('data survives repository reconstruction', () async {
     await repo.create(draft);
-    final reopened = FakeReadingRepository(preferences: prefs, delay: Duration.zero);
+    final reopened = FakeReadingRepository(
+      preferences: prefs,
+      delay: Duration.zero,
+    );
     expect((await reopened.getAll()).length, 3);
   });
   test('simulated error reaches caller', () async {

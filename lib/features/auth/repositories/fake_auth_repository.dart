@@ -3,7 +3,10 @@ import '../models/auth_session.dart';
 import 'auth_repository.dart';
 
 class FakeAuthRepository implements AuthRepository {
-  FakeAuthRepository({this.delay = const Duration(milliseconds: 200), this.shouldFail = false});
+  FakeAuthRepository({
+    this.delay = const Duration(milliseconds: 200),
+    this.shouldFail = false,
+  });
   final Duration delay;
   bool shouldFail;
   static const demoEmail = 'reader@example.com';

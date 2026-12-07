@@ -1,4 +1,4 @@
-# Reading Tracker — Proposal (draft, instructor approval required)
+# Reading Tracker — Project proposal
 
 **User and purpose:** A student who reads several books tracks what to read next,
 reading progress, ratings and personal notes in one app.
@@ -17,10 +17,9 @@ real catalogue cache → application documents directory in week 2. Device featu
 profile photo using camera/gallery with runtime permission, week 2.
 
 **Solo arrangement:** teacher permitted individual development. All source, tests and releases
-are owned by one student. Confirm how peer PR review / per-person contribution requirements
-are waived or adapted. No fabricated reviewers.
+are owned by one student. Instructor approved individual work; no fabricated peer reviewers or contributors.
 
 **Risks:** third-party API or hosted backend unavailable → fake-mode demonstration;
 Android keystore/build configuration delays → perform release checklist early.
 
-**Approval:** pending explicit confirmation from the instructor.
+**Individual format:** approved by the instructor. **Proposal-content sign-off:** not independently documented in this source archive.

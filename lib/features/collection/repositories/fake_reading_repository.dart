@@ -1,5 +1,7 @@
 import 'dart:convert';
+
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../../../core/api/api_exception.dart';
 import '../models/reading_entry.dart';
 import '../models/reading_status.dart';
@@ -7,8 +9,11 @@ import 'reading_repository.dart';
 
 // Offline CRUD persisted in preferences. Replace with HTTP repository in week 2.
 class FakeReadingRepository implements ReadingRepository {
-  FakeReadingRepository({required this._preferences,
-      this.delay = const Duration(milliseconds: 180), this.shouldFail = false});
+  FakeReadingRepository({
+    required this._preferences,
+    this.delay = const Duration(milliseconds: 180),
+    this.shouldFail = false,
+  });
   final SharedPreferences _preferences;
   final Duration delay;
   bool shouldFail;
@@ -16,10 +21,23 @@ class FakeReadingRepository implements ReadingRepository {
   List<ReadingEntry>? _cache;
 
   static final List<ReadingEntry> _seed = [
-    ReadingEntry(id: 'seed-1', bookId: '/works/OL45804W', title: '1984',
-      status: ReadingStatus.completed, pagesRead: 328, totalPages: 328, rating: 5),
-    ReadingEntry(id: 'seed-2', bookId: '/works/OL66554W', title: 'Pride and Prejudice',
-      status: ReadingStatus.reading, pagesRead: 120, totalPages: 432),
+    ReadingEntry(
+      id: 'seed-1',
+      bookId: '/works/OL45804W',
+      title: '1984',
+      status: ReadingStatus.completed,
+      pagesRead: 328,
+      totalPages: 328,
+      rating: 5,
+    ),
+    ReadingEntry(
+      id: 'seed-2',
+      bookId: '/works/OL66554W',
+      title: 'Pride and Prejudice',
+      status: ReadingStatus.reading,
+      pagesRead: 120,
+      totalPages: 432,
+    ),
   ];
 
   Future<void> _wait() async {
@@ -39,7 +57,9 @@ class FakeReadingRepository implements ReadingRepository {
     } else {
       try {
         final decoded = jsonDecode(stored) as List<dynamic>;
-        _cache = decoded.map((e) => ReadingEntry.fromJson(e as Map<String, dynamic>)).toList();
+        _cache = decoded
+            .map((e) => ReadingEntry.fromJson(e as Map<String, dynamic>))
+            .toList();
       } on FormatException catch (error) {
         throw BadResponseException('collection: $error');
       } on TypeError catch (error) {
@@ -52,7 +72,9 @@ class FakeReadingRepository implements ReadingRepository {
   Future<void> _persist(List<ReadingEntry> updated) async {
     final json = jsonEncode(updated.map((e) => e.toJson()).toList());
     final saved = await _preferences.setString(_key, json);
-    if (!saved) throw const RequestException('Unable to save collection locally.');
+    if (!saved) {
+      throw const RequestException('Unable to save collection locally.');
+    }
     _cache = updated;
   }
 
@@ -74,13 +96,17 @@ class FakeReadingRepository implements ReadingRepository {
   @override
   Future<ReadingEntry> create(ReadingEntry draft) async {
     await _wait();
-    if (draft.validationError case final String problem) throw RequestException(problem);
+    if (draft.validationError case final String problem) {
+      throw RequestException(problem);
+    }
     final current = _read();
     if (current.any((e) => e.bookId == draft.bookId)) {
       throw const RequestException('This book is already in your library.');
     }
     var next = 1;
-    while (current.any((e) => e.id == 'local-$next')) { next++; }
+    while (current.any((e) => e.id == 'local-$next')) {
+      next++;
+    }
     final saved = draft.copyWith(id: 'local-$next');
     await _persist([...current, saved]);
     return saved;
@@ -89,7 +115,9 @@ class FakeReadingRepository implements ReadingRepository {
   @override
   Future<ReadingEntry> update(ReadingEntry entry) async {
     await _wait();
-    if (entry.validationError case final String problem) throw RequestException(problem);
+    if (entry.validationError case final String problem) {
+      throw RequestException(problem);
+    }
     final current = _read();
     final index = current.indexWhere((e) => e.id == entry.id);
     if (index < 0) throw const NotFoundException();

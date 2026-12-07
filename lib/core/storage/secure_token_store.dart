@@ -1,4 +1,5 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
 import 'token_store.dart';
 
 class SecureTokenStore implements TokenStore {
@@ -10,7 +11,8 @@ class SecureTokenStore implements TokenStore {
   Future<String?> readToken() => _storage.read(key: _key);
 
   @override
-  Future<void> saveToken(String token) => _storage.write(key: _key, value: token);
+  Future<void> saveToken(String token) =>
+      _storage.write(key: _key, value: token);
 
   @override
   Future<void> deleteToken() => _storage.delete(key: _key);

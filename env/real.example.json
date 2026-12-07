@@ -1,0 +1,5 @@
+{
+  "USE_FAKES": "false",
+  "APP_ENV": "production",
+  "CRUD_BASE_URL": "https://REPLACE-WITH-YOUR-HOST.mockapi.io/api/v1"
+}

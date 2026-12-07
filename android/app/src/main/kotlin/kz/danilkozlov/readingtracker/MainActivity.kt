@@ -1,4 +1,4 @@
-package com.example.reading_tracker
+package kz.danilkozlov.readingtracker
 
 import io.flutter.embedding.android.FlutterActivity
 

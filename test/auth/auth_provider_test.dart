@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:reading_tracker/features/auth/providers/auth_provider.dart';
 import 'package:reading_tracker/features/auth/repositories/fake_auth_repository.dart';
+
 import '../support/memory_token_store.dart';
 
 void main() {
@@ -8,7 +9,10 @@ void main() {
   late MemoryTokenStore tokens;
   setUp(() {
     tokens = MemoryTokenStore();
-    auth = AuthProvider(repository: FakeAuthRepository(delay: Duration.zero), tokens: tokens);
+    auth = AuthProvider(
+      repository: FakeAuthRepository(delay: Duration.zero),
+      tokens: tokens,
+    );
   });
   tearDown(() => auth.dispose());
   test('correct demo password signs in', () async {

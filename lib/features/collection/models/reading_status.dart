@@ -9,8 +9,9 @@ enum ReadingStatus {
     ReadingStatus.completed => 'Completed',
   };
 
-  static ReadingStatus fromJson(String value) => ReadingStatus.values.firstWhere(
-    (status) => status.name == value,
-    orElse: () => throw FormatException('Unknown reading status: $value'),
-  );
+  static ReadingStatus fromJson(String value) =>
+      ReadingStatus.values.firstWhere(
+        (status) => status.name == value,
+        orElse: () => throw FormatException('Unknown reading status: $value'),
+      );
 }

@@ -1,5 +1,7 @@
 import 'dart:convert';
+
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../models/app_settings.dart';
 import 'settings_repository.dart';
 
@@ -23,7 +25,10 @@ class PreferencesSettingsRepository implements SettingsRepository {
 
   @override
   Future<void> save(AppSettings settings) async {
-    final ok = await _preferences.setString(_key, jsonEncode(settings.toJson()));
+    final ok = await _preferences.setString(
+      _key,
+      jsonEncode(settings.toJson()),
+    );
     if (!ok) throw StateError('Failed to save preferences');
   }
 }

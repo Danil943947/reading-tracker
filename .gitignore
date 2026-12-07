@@ -57,3 +57,19 @@ env/local.json
 env/secrets.json
 **/GoogleService-Info.plist
 **/google-services.json
+
+# Local real backend, production keystore and release symbol archives
+env/real.json
+release-symbols/
+release-apks/
+
+# Local secrets
+*.jks
+*.keystore
+key.properties
+local.properties
+.env*
+env/prod.json
+env/real.json
+env/local.json
+env/secrets.json

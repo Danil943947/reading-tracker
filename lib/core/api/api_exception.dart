@@ -22,7 +22,8 @@ final class BadResponseException extends ApiException {
 }
 
 final class ServerException extends ApiException {
-  const ServerException(this.status) : super('Server error ($status). Try again.');
+  const ServerException(this.status)
+    : super('Server error ($status). Try again.');
   final int status;
 }
 

@@ -4,7 +4,9 @@ import 'package:reading_tracker/features/catalogue/repositories/fake_book_reposi
 
 void main() {
   late FakeBookRepository repo;
-  setUp(() { repo = FakeBookRepository(delay: Duration.zero); });
+  setUp(() {
+    repo = FakeBookRepository(delay: Duration.zero);
+  });
   test('search title, case insensitive', () async {
     final result = await repo.searchBooks('DUNE');
     expect(result.single.title, 'Dune');

@@ -9,8 +9,12 @@ void main() {
   testWidgets('error state has working Retry', (tester) async {
     final repo = FakeBookRepository(delay: Duration.zero, shouldFail: true);
     final provider = BookProvider(repository: repo);
-    await tester.pumpWidget(ChangeNotifierProvider.value(value: provider,
-      child: const MaterialApp(home: CatalogueScreen())));
+    await tester.pumpWidget(
+      ChangeNotifierProvider.value(
+        value: provider,
+        child: const MaterialApp(home: CatalogueScreen()),
+      ),
+    );
     await tester.pumpAndSettle();
     expect(find.text('Retry'), findsOneWidget);
     repo.shouldFail = false;

@@ -1,15 +1,22 @@
-# Individual developer and workflow
+# TEAM — Reading Tracker (individual development)
 
-**Owners:** One authorized student owns `lib/core/`, `lib/features/catalogue/`,
-`lib/features/collection/`, `lib/features/auth/`, `lib/features/profile/`, `test/`, docs and releases.
+**Developer:** Danil Kozlov  
+**Student ID:** 24B070185  
+**Role:** sole developer (architecture, Flutter UI, repositories, models, state, tests, documentation, Android release)  
+**Instructor arrangement:** one-person development explicitly permitted.
 
-**Workflow:** feature branches and meaningful commits. Use pull requests for review when
-possible; do not invent a peer reviewer. Ask instructor to confirm solo exceptions to R1–R3.
+| Scope / feature | Owner |
+| --- | --- |
+| `lib/features/catalogue/` | Danil Kozlov |
+| `lib/features/collection/` | Danil Kozlov |
+| `lib/features/auth/` | Danil Kozlov |
+| `lib/features/profile/` | Danil Kozlov |
+| `lib/core/api/`, `lib/core/cache/`, `lib/core/storage/` | Danil Kozlov |
+| `test/`, `docs/`, `android/`, releases | Danil Kozlov |
 
-**Contributions:** Generated from the actual repository using `git shortlog -sn` before defence.
-No invented commits or contributors.
+Pair-only requirement for a second reviewer and a second 35%-contribution share does not apply with instructor approval. Do not create fabricated review commits or co-authors. Maintain genuine commits and inspect `git shortlog -sn` before submission.
 
-**Decisions:** See `docs/decisions.md`.
+**Public catalogue:** https://openlibrary.org  
+**CRUD service:** hosted MockAPI.io, resource path `/reading_entries`. Concrete HTTPS project base URL **not yet provided**; set through `CRUD_BASE_URL` and document it here once created/confirmed. Avoid publishing personal records in MockAPI: it is a demo backend, not secured per-user storage.
 
-**Backend plan:** Public Open Library API (`openlibrary.org`); CRUD host to be selected and
-recorded here in week 2. Fake mode has no HTTP backend.
+**Actual GitHub repository/release URLs:** not yet verified in this archive, to be added only after publishing.

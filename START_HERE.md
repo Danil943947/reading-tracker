@@ -1,53 +1,12 @@
-# Reading Tracker — first launch on Mac
+# Start here — Reading Tracker v1.0.0 source
 
-This is a **Days 1–7 offline prototype** built from your previously uploaded Flutter project.
-It is **not** the signed v1.0.0 milestone.
+1. Unzip the project folder and open **the folder with `pubspec.yaml`** in VS Code.
+2. Run `flutter pub get`, `dart format lib test`, `flutter analyze`, `flutter test`.
+3. Start the offline app: `flutter run --dart-define-from-file=env/prod.json`.
+4. Sign in: `reader@example.com` / `password123`.
+5. Test search, book details, add/edit/delete in My Library, stats, theme, photo, sign out and restart.
+6. For real API: create MockAPI as in `docs/mockapi_setup.md`, copy `env/real.example.json` to `env/real.json`, edit the HTTPS URL and run with `--dart-define-from-file=env/real.json`.
+7. When tests are clean, follow `docs/release_steps_mac.md` to generate a local keystore and produce a signed arm64 APK. Never send passwords to ChatGPT.
+8. Tick the 14 evidence boxes in `docs/release_checklist.md` only as you verify each.
 
-## Install without overwriting your old work
-
-1. In Finder, make a backup of your current `~/Developer/reading_tracker` folder
-   (for example, copy it to `reading_tracker_before_days_1_7`).
-2. Extract this ZIP. It contains a new root folder named `reading_tracker`.
-3. Move that extracted folder into `~/Developer` **after** safely renaming/moving the
-   older `reading_tracker` folder. Avoid nesting `reading_tracker/reading_tracker`.
-4. Open the new folder in VS Code using `File → Open Folder`.
-5. Run the following commands **one at a time** from the VS Code terminal:
-
-```bash
-flutter pub get
-flutter analyze
-flutter test
-flutter run --dart-define=USE_FAKES=true
-```
-
-`flutter pub get` will update the original `pubspec.lock`, because we added
-new packages. Commit that updated lockfile to GitHub with the source files.
-
-## Login
-
-Email: `reader@example.com`  
-Password: `password123`
-
-The credentials are **only for the fake demo**. The catalog, library, statistics
-and settings work without a server. The external Open Library link optionally
-opens a web browser and will need the internet.
-
-## Exercise the main flow
-
-1. Sign in.
-2. Discover → open Dune → Add to My Library.
-3. Enter total pages and pages read → Save.
-4. My Library → open Dune → Edit → update progress.
-5. Statistics → check counts and overall progress.
-6. Settings → change to Dark → restart app → verify theme persists.
-7. Settings → Sign out → reopen → verify Login screen appears.
-8. Search an impossible book title to see empty state; pull down to refresh.
-
-## Troubleshooting
-
-If VS Code highlights new dependencies in red, run `flutter pub get` in the
-new folder first. If errors remain, copy the **first** error from `flutter analyze`.
-
-This archive was assembled and subjected to text-level checks in an environment
-without Flutter/Dart SDK. No claim of successful local build or green tests is
-made until you execute the commands on your Mac.
+**IMPORTANT:** This ZIP contains the full source tree for a v1.0.0 candidate, **not a compiled APK or a published GitHub Release**. Flutter/Dart were unavailable during archive assembly, so local verification is mandatory before calling it final.

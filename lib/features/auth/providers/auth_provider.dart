@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
+
 import '../../../core/storage/token_store.dart';
+import '../../../core/api/api_exception.dart';
 import '../repositories/auth_repository.dart';
 
 class AuthProvider extends ChangeNotifier {
@@ -34,6 +36,14 @@ class AuthProvider extends ChangeNotifier {
       isBusy = false;
       notifyListeners();
     }
+  }
+
+  // Called by ApiClient after HTTP 401. The auth gate updates immediately.
+  Future<void> expireSession() async {
+    _token = null;
+    error = const UnauthorizedException();
+    notifyListeners();
+    await tokens.deleteToken();
   }
 
   Future<void> signOut() async {

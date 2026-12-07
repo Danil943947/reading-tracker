@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import 'core/navigation/app_routes.dart';
 import 'core/navigation/main_shell.dart';
 import 'features/auth/providers/auth_provider.dart';
@@ -19,11 +20,20 @@ class ReadingTrackerApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final themeMode = context.watch<SettingsProvider>().themeMode;
     return MaterialApp(
-      title: 'Reading Tracker', debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF375E70)),
-        useMaterial3: true, scaffoldBackgroundColor: const Color(0xFFF5F7F8)),
-      darkTheme: ThemeData(colorScheme: ColorScheme.fromSeed(
-        seedColor: const Color(0xFF7DA8B9), brightness: Brightness.dark), useMaterial3: true),
+      title: 'Reading Tracker',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF375E70)),
+        useMaterial3: true,
+        scaffoldBackgroundColor: const Color(0xFFF5F7F8),
+      ),
+      darkTheme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF7DA8B9),
+          brightness: Brightness.dark,
+        ),
+        useMaterial3: true,
+      ),
       themeMode: themeMode,
       home: const _AuthGate(),
       onGenerateRoute: _route,
@@ -34,11 +44,15 @@ class ReadingTrackerApp extends StatelessWidget {
     final args = settings.arguments;
     final Widget? page = switch (settings.name) {
       AppRoutes.bookDetails when args is Book => BookDetailsScreen(book: args),
-      AppRoutes.entryDetails when args is ReadingBook => ReadingEntryDetailsScreen(readingBook: args),
-      AppRoutes.entryForm when args is Book => ReadingEntryFormScreen(book: args),
+      AppRoutes.entryDetails when args is ReadingBook =>
+        ReadingEntryDetailsScreen(readingBook: args),
+      AppRoutes.entryForm when args is Book => ReadingEntryFormScreen(
+        book: args,
+      ),
       AppRoutes.entryForm when args is ReadingBook => ReadingEntryFormScreen(
         book: args.book ?? Book(id: args.entry.bookId, title: args.entry.title),
-        existing: args.entry),
+        existing: args.entry,
+      ),
       AppRoutes.about => const AboutScreen(),
       _ => null,
     };
